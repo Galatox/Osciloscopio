@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+.venv/
+
+# Vivado / Vitis temporales y cachés
+*.jou
+*.log
+*.str
+*.pb
+*.tmp
+*.cache/
+*.hw/
+*.ip_user_files/
+.Xil/
+_ide/
+*.sdk/
