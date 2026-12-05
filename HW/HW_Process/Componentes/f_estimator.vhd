@@ -46,7 +46,6 @@ entity f_estimator is
 end f_estimator;
 
 architecture Behavioral of f_estimator is
-    -- Umbrales centrados alrededor de 2048 (1.65 V) con histéresis de 600 cuentas
     constant UP_TH  : integer := 2200;
     constant LOW_TH : integer := 1900;
 
@@ -72,7 +71,7 @@ begin
             N_f_reg     <= (others => '0');
 
         elsif rising_edge(clk100) then
-            -- 1. Schmitt Trigger en cada flanco de bajada de EN (DRDY)
+            --  Schmitt Trigger en cada flanco de bajada de EN (DRDY)
             if (EN = '0' and EN_prev = '1') then
                 if (DATA_IN_reg >= UP_TH and EN_CNT = '0') then
                     EN_CNT <= '1';
@@ -81,7 +80,7 @@ begin
                 end if;
             end if;
 
-            -- 2. Cuenta ciclos de clk100 entre dos flancos de subida de EN_CNT (período completo)
+            -- Cuenta ciclos de clk100 entre dos flancos de subida de EN_CNT (período completo)
             if (EN_CNT = '1' and EN_CNT_prev = '0') then
                 N_f_reg <= tick;                        -- Guarda el total de ticks del período
                 tick    <= to_unsigned(1, NBITS_CNT);   -- Reinicia en 1 para no perder este ciclo
