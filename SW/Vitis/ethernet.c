@@ -20,7 +20,7 @@ static void err_callback(void *arg, err_t err);
 // Print function for connection
 void print_app_header(void)
 {
-    xil_printf("\n\r--- TCP echo server started @ port 7 ---\n\r");
+    xil_printf("\n\r--- TCP server started @ port 7 ---\n\r");
 }
 
 void print_ip(char *msg, ip_addr_t *ip)
