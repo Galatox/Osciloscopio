@@ -111,7 +111,7 @@ void DAC_STOP(void){
 
 }
 
-void DAC_Wave_Form (int freq, int wave_form,int fir_enable){
+void DAC_Wave_Form (int freq, int wave_form){
 
 	DAC_STOP();
 
@@ -144,10 +144,7 @@ void DAC_Wave_Form (int freq, int wave_form,int fir_enable){
 		break;
 	}
 	xil_printf("Wave updated");
-	//if(fir_enable == 1){
-		// Registro asignado del FIR
-	//}
-	// Encender el DAC
+
 	DAC_START();
 }
 

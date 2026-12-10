@@ -101,7 +101,7 @@ void DAC_Ramp(int N);
 void DAC_Sine_Wave(int N);
 void DAC_Triang(int N);
 void DAC_Noise(int N);
-void DAC_Wave_Form (int freq, int wave_form,int fir_enable);
+void DAC_Wave_Form (int freq, int wave_form);
 void DAC_reg3_clear_bit(uint32_t bit);
 void DAC_reg3_set_bit(uint32_t bit);
 /*******************************************************************
