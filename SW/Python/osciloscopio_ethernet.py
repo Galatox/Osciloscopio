@@ -251,13 +251,11 @@ class VentanaOsciloscopioEthernet(QtWidgets.QMainWindow):
         caja_freq = QtWidgets.QHBoxLayout()
         caja_freq.addWidget(QtWidgets.QLabel("Frecuencia (Hz):"))
         self.spin_freq_gen = QtWidgets.QSpinBox()
-        self.spin_freq_gen.setRange(10, 500000)
+        self.spin_freq_gen.setRange(10, 900000)
         self.spin_freq_gen.setValue(100)
         self.spin_freq_gen.setSingleStep(50)
         caja_freq.addWidget(self.spin_freq_gen)
         layout_gen.addLayout(caja_freq)
-
-       
 
         self.btn_aplicar_hw = QtWidgets.QPushButton("Aplicar Cambios en Zybo")
         self.btn_aplicar_hw.setStyleSheet(
@@ -554,7 +552,7 @@ class VentanaOsciloscopioEthernet(QtWidgets.QMainWindow):
     def _enviar_configuracion_hw(self):
         onda_id = self.combo_onda.currentData()
         freq_hz = self.spin_freq_gen.value()
-        fir_on = 1 if self.chk_fir_hw.isChecked() else 0
+        fir_on = 1
         comando = f"CFG,{onda_id},{freq_hz},{fir_on}\n"
         self.cliente_eth.enviar_comando(comando)
 
