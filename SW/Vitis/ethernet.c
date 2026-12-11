@@ -107,6 +107,7 @@ int start_application()
 // Received callback, the function will process the incoming data and allow us to read and process them.
 // This function will have as input the buffer p, the tcp_pcb protocol handler, an error struct.
 // We will received the CMD of configuration from the python client
+
 err_t recv_callback(void *arg, struct tcp_pcb *tpcb,
                                struct pbuf *p, err_t err)
 {
@@ -137,7 +138,7 @@ err_t recv_callback(void *arg, struct tcp_pcb *tpcb,
 	    xil_printf("Comando recibido -> Onda: %d, Freq: %d Hz, FIR: %d\n\r",
 	                   onda_id, freq_hz, fir_en);
 
-	    	DAC_Wave_Form(freq_hz, onda_id, fir_en);
+	    	DAC_Wave_Form(freq_hz, onda_id);
 	}
 
 	/* free the received pbuf */
